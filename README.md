@@ -18,3 +18,6 @@ en tu repositorio de GitHub (`taller-java`, rama `main`).
     git push origin mNN
 
 Los tags van sin prefijo: `m02`, `m03`, …, `m09` y `m10-final`.
+
+## Segundo commit
+- Practicar commits
