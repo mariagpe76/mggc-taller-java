@@ -1,9 +1,9 @@
-package mx.taller.cuentas.service.impl;
+package mx.taller.cuentas.impl;
 import java.util.concurrent.atomic.AtomicLong;
 import org.springframework.stereotype.Service;
 import mx.taller.cuentas.service.NumeroCuentaService;
 
-//@Service
+@Service
 public class NumeroCuentaServiceImpl implements NumeroCuentaService {
     private final AtomicLong counter = new AtomicLong(1_000_000_000L);
 
