@@ -1,6 +1,7 @@
 package mx.taller.cuentas.model;
 import java.math.BigDecimal;
 import mx.taller.cuentas.exception.DatosInvalidosException;
+import mx.taller.cuentas.exception.MontoInvalidoException;
 import mx.taller.cuentas.exception.SaldoInsuficienteException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -38,6 +39,13 @@ public class CuentaTest {
     public void noPermiteNombreInvalido() {
         assertThrows(DatosInvalidosException.class, () ->
             new Cuenta("1000000000", " ", new BigDecimal("1000.00")));
+    }
+
+    @Test
+    @DisplayName("No permite crear una cuenta con saldo inicial negativo")
+    public void noPermiteSaldoInicialNegativo() {
+        assertThrows(MontoInvalidoException.class, () ->
+            new Cuenta("1000000000", "Rocio Juarez", new BigDecimal("-2")));
     }
 
     /*@Test

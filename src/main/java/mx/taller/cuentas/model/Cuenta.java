@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import lombok.Getter;
 
 import mx.taller.cuentas.exception.DatosInvalidosException;
+import mx.taller.cuentas.exception.MontoInvalidoException;
 import mx.taller.cuentas.exception.SaldoInsuficienteException;
 
 @Getter
@@ -18,7 +19,7 @@ public class Cuenta {
             throw new DatosInvalidosException("El nombre es obligatorio");
         }
         if (saldo == null || saldo.compareTo(BigDecimal.ZERO) < 0) {
-            throw new DatosInvalidosException("El saldo inicial no puede ser negativo");
+            throw new MontoInvalidoException("El saldo inicial no puede ser negativo");
         }
         this.numero = numero;
         this.nombre = nombre;
