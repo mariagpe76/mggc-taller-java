@@ -1,13 +1,12 @@
 package mx.taller.cuentas.config;
-import org.springframework.boot.CommandLineRunner;
-import org.springframework.stereotype.Component;
+
 import lombok.extern.slf4j.Slf4j;
 import mx.taller.cuentas.service.NumeroCuentaService;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.stereotype.Component;
 
-@Component
 @Slf4j
-//@Getter
-
+@Component
 public class InicioRunner implements CommandLineRunner {
 
     private final NumeroCuentaService numeroCuentaService;
@@ -17,9 +16,8 @@ public class InicioRunner implements CommandLineRunner {
     }
 
     @Override
-    public void run(String... args) throws Exception {
-        log.debug("Iniciando la aplicación...");
-        log.debug("Siguiente numero: {}", numeroCuentaService.siguiente());
+    public void run(String... args) {
+        log.info("cuentas-api iniciada");
+        log.info("Número de cuenta de ejemplo: {}", numeroCuentaService.siguiente());
     }
-    
 }

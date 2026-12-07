@@ -1,8 +1,9 @@
 package mx.taller.cuentas.service;
 
-import org.springframework.stereotype.Service;
-
-@Service
 public interface NumeroCuentaService {
+
+    /**
+     * Genera el siguiente número de cuenta: 10 dígitos, consecutivo al anterior.
+     */
     String siguiente();
 }
