@@ -1,0 +1,66 @@
+package mx.taller.cuentas.service.impl;
+
+import java.math.BigDecimal;
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+
+import mx.taller.cuentas.exception.CuentaConSaldoException;
+import mx.taller.cuentas.exception.CuentaNoEncontradaException;
+import mx.taller.cuentas.model.Cuenta;
+import mx.taller.cuentas.repository.CuentaRepository;
+import mx.taller.cuentas.service.CuentaService;
+import mx.taller.cuentas.service.NumeroCuentaService;
+
+/**
+ * Módulo 6: el servicio de cuentas recibe sus dos dependencias (las
+ * interfaces) por constructor, para poder reemplazarlas por dobles de
+ * Mockito en la prueba.
+ */
+@Service
+public class CuentaServiceImpl implements CuentaService {
+
+    private final CuentaRepository cuentaRepository;
+    private final NumeroCuentaService numeroCuentaService;
+
+    public CuentaServiceImpl(CuentaRepository cuentaRepository, NumeroCuentaService numeroCuentaService) {
+        this.cuentaRepository = cuentaRepository;
+        this.numeroCuentaService = numeroCuentaService;
+    }
+
+    @Override
+    public Cuenta abrir(String titular, BigDecimal saldoInicial) {
+        String numero = numeroCuentaService.siguiente();
+        Cuenta cuenta = new Cuenta(numero, titular, saldoInicial);
+        return cuentaRepository.save(cuenta);
+    }
+
+    @Override
+    public Cuenta consultar(Long id) {
+        return cuentaRepository.findById(id)
+                .orElseThrow(() -> new CuentaNoEncontradaException(id));
+    }
+
+    @Override
+    public List<Cuenta> listar() {
+        return cuentaRepository.findAll();
+    }
+
+    @Override
+    public Cuenta actualizarTitular(Long id, String titular) {
+        Cuenta cuenta = cuentaRepository.findById(id)
+                .orElseThrow(() -> new CuentaNoEncontradaException(id));
+        cuenta.actualizarTitular(titular);
+        return cuentaRepository.save(cuenta);
+    }
+
+    @Override
+    public void cerrar(Long id) {
+        Cuenta cuenta = cuentaRepository.findById(id)
+                .orElseThrow(() -> new CuentaNoEncontradaException(id));
+        if (cuenta.getSaldo().compareTo(BigDecimal.ZERO) > 0) {
+            throw new CuentaConSaldoException("La cuenta " + cuenta.getNumero() + " tiene saldo mayor que cero");
+        }
+        cuentaRepository.deleteById(id);
+    }
+}

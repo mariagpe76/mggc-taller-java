@@ -50,6 +50,11 @@ public class Cuenta {
         saldo = saldo.subtract(monto);
     }
 
+    public void actualizarTitular(String titular) {
+        validarTitular(titular);
+        this.titular = titular;
+    }
+
     public void bloquear() {
         estatus = EstatusCuenta.BLOQUEADA;
     }
