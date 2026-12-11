@@ -15,9 +15,6 @@ import org.springframework.boot.jpa.test.autoconfigure.TestEntityManager;
 import mx.taller.cuentas.enums.EstatusCuenta;
 import mx.taller.cuentas.model.Cuenta;
 
-/**
- * Prueba de persistencia: solo la capa JPA, con su propia base H2.
- */
 @DataJpaTest
 class CuentaRepositoryTest {
 

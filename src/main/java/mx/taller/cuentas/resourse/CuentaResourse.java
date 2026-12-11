@@ -1,9 +1,11 @@
 
 package mx.taller.cuentas.resourse;
 import jakarta.ws.rs.core.Response;
+import jakarta.ws.rs.core.UriBuilder;
 import jakarta.ws.rs.PUT;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.DELETE;
+import java.net.URI;
 import java.util.List;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.GET;
@@ -40,7 +42,8 @@ public class CuentaResourse {
     @POST
     public Response abrir(CuentaRequestDto dto) {
         Cuenta cuenta = cuentaService.abrir(dto.getTitular(), dto.getSaldoInicial());
-        return Response.status(Response.Status.CREATED).entity(cuenta).build();
+        URI location = UriBuilder.fromPath("/cuentas/{id}").build(cuenta.getId());
+        return Response.created(location).entity(cuenta).build();
     }
 
     @PUT
