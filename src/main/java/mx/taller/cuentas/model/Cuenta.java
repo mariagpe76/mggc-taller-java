@@ -1,7 +1,14 @@
 package mx.taller.cuentas.model;
 
 import java.math.BigDecimal;
-
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import lombok.Getter;
 import mx.taller.cuentas.enums.EstatusCuenta;
 import mx.taller.cuentas.exception.CuentaBloqueadaException;
@@ -10,13 +17,30 @@ import mx.taller.cuentas.exception.MontoInvalidoException;
 import mx.taller.cuentas.exception.SaldoInsuficienteException;
 import mx.taller.cuentas.util.MontoUtil;
 
+import lombok.NoArgsConstructor;
+import lombok.AccessLevel;
+
+@NoArgsConstructor(access = AccessLevel.PROTECTED) // Crea un constructor sin argumentos (para JPA)
+@Entity
 @Getter
+@Table(name = "cuenta")
 public class Cuenta {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(name = "numero", unique = true)
     private String numero;
+
+    @Column(name = "titular", length = 100)
     private String titular;
+
+    @Column(name = "saldo", precision = 15, scale = 2)
     private BigDecimal saldo;
+
+    @Column(name = "estatus")
+    @Enumerated(EnumType.STRING)
     private EstatusCuenta estatus;
 
     public Cuenta(String numero, String titular, BigDecimal saldoInicial) {
